@@ -52,9 +52,100 @@ sections.forEach((section) => sectionObserver.observe(section));
 
 const form = document.querySelector('.contact__form');
 if (form) {
-  form.addEventListener('submit', (event) => {
+  const nameInput = form.querySelector('#name');
+  const emailInput = form.querySelector('#email');
+  const messageInput = form.querySelector('#message');
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const formStatus = document.querySelector('#formStatus');
+
+  // TODO: Replace placeholders with your EmailJS identifiers.
+  const EMAILJS_CONFIG = {
+    publicKey: 'YOUR_PUBLIC_KEY',
+    serviceId: 'YOUR_SERVICE_ID',
+    templateId: 'YOUR_TEMPLATE_ID',
+    toEmail: 'YOUR_EMAIL'
+  };
+
+  const isPlaceholder = (value) => !value || value.startsWith('YOUR_');
+  const hasEmailJsConfig =
+    !isPlaceholder(EMAILJS_CONFIG.publicKey) &&
+    !isPlaceholder(EMAILJS_CONFIG.serviceId) &&
+    !isPlaceholder(EMAILJS_CONFIG.templateId);
+
+  if (window.emailjs && hasEmailJsConfig) {
+    window.emailjs.init(EMAILJS_CONFIG.publicKey);
+  }
+
+  const setStatus = (message, type = 'info') => {
+    if (!formStatus) return;
+    formStatus.textContent = message;
+    formStatus.dataset.state = type;
+  };
+
+  const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+  const openMailtoFallback = ({ name, email, message }) => {
+    const subject = 'Contact From Portfolio';
+    const body = `Name: ${name}\nEmail: ${email}\nMessage: ${message}`;
+    const recipient = isPlaceholder(EMAILJS_CONFIG.toEmail) ? 'YOUR_EMAIL' : EMAILJS_CONFIG.toEmail;
+    const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoUrl;
+  };
+
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    form.reset();
-    alert('شكرًا لك، تم استلام رسالتك بنجاح.');
+
+    const name = nameInput?.value.trim() || '';
+    const email = emailInput?.value.trim() || '';
+    const message = messageInput?.value.trim() || '';
+
+    if (!name) {
+      setStatus('يرجى إدخال الاسم.', 'error');
+      nameInput?.focus();
+      return;
+    }
+
+    if (!isValidEmail(email)) {
+      setStatus('يرجى إدخال بريد إلكتروني صحيح.', 'error');
+      emailInput?.focus();
+      return;
+    }
+
+    if (!message) {
+      setStatus('يرجى كتابة الرسالة.', 'error');
+      messageInput?.focus();
+      return;
+    }
+
+    const originalBtnText = submitBtn?.textContent || 'إرسال';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'جاري الإرسال...';
+    }
+    setStatus('');
+
+    try {
+      if (window.emailjs && hasEmailJsConfig) {
+        await window.emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, {
+          from_name: name,
+          reply_to: email,
+          message
+        });
+        form.reset();
+        setStatus('تم الإرسال ✅', 'success');
+      } else {
+        openMailtoFallback({ name, email, message });
+        setStatus('تم فتح تطبيق البريد لإكمال الإرسال.', 'info');
+      }
+    } catch (error) {
+      setStatus('تعذر الإرسال حاليًا. حاول مرة أخرى.', 'error');
+      // Keep this for debugging while integrating real EmailJS identifiers.
+      console.error('Contact form send failed:', error);
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    }
   });
 }

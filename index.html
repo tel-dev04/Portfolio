@@ -157,8 +157,8 @@
           <h2>الفصل القادم لم يُكتب بعد</h2>
           <p>أنا خريج علم حاسوب، لكنني في بداية الطريق فقط. أبحث عن بيئة أستطيع أن أُحدث فيها فرقًا حقيقيًا.</p>
           <div class="contact__socials">
-            <a href="#" aria-label="LinkedIn">LinkedIn</a>
-            <a href="#" aria-label="GitHub">GitHub</a>
+            <a href="https://www.linkedin.com/in/mohammad-telfah-0b6059382" target="_blank" rel="noopener noreferrer" aria-label="زيارة حساب LinkedIn (يفتح في نافذة جديدة)">LinkedIn</a>
+            <a href="https://github.com/tel-dev04" target="_blank" rel="noopener noreferrer" aria-label="زيارة حساب GitHub (يفتح في نافذة جديدة)">GitHub</a>
           </div>
         </div>
 
@@ -173,6 +173,7 @@
           <textarea id="message" name="message" rows="4" placeholder="كيف أستطيع مساعدتك؟" required></textarea>
 
           <button class="btn btn--primary" type="submit">إرسال</button>
+          <div id="formStatus" class="contact__status" dir="rtl" aria-live="polite"></div>
         </form>
       </div>
     </section>
@@ -184,6 +185,7 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
