@@ -135,7 +135,7 @@ a {
 .hero__title {
   margin: 0.2rem 0 0.75rem;
   font-size: clamp(2.6rem, 7vw, 6.2rem);
-  line-height: 1.05;
+  
   font-weight: 800;
 }
 
@@ -325,7 +325,7 @@ a {
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -356,6 +356,10 @@ a {
 
 .skill-card--web {
   background: linear-gradient(145deg, rgba(13, 72, 56, 0.82), rgba(13, 36, 49, 0.78));
+}
+
+.skill-card--aws {
+  background: linear-gradient(145deg, rgba(54, 34, 86, 0.82), rgba(26, 43, 79, 0.8));
 }
 
 .contact {
@@ -446,9 +450,12 @@ a {
 
 @media (max-width: 960px) {
   .projects__grid,
-  .skills-grid,
   .contact {
     grid-template-columns: 1fr;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero {
@@ -487,5 +494,9 @@ a {
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
   }
 }
