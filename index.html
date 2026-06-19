@@ -1,179 +1,284 @@
-﻿<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بورتفوليو | قصة شغف وتقنية</title>
-  <meta name="description" content="بورتفوليو خريج علم حاسوب: مشاريع، إنجازات، مهارات، وتواصل." />
+  <title>Mohammad Telfah | Computer Science Portfolio</title>
+  <meta name="description" content="Portfolio of Mohammad Telfah, a Computer Science graduate focused on web systems, backend features, databases, and computer vision projects." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <div class="page-glow" aria-hidden="true"></div>
+  <div class="pixel-grid" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
 
-  <header class="nav" aria-label="القائمة الرئيسية">
+  <header class="nav" aria-label="Main navigation">
     <div class="container nav__inner">
-      <a class="nav__brand" href="#home" aria-label="العودة للبداية">صُنْعُ شغفٍ وإتقان</a>
-      <button class="nav__menu-btn" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
-      <nav class="nav__links" aria-label="روابط الأقسام">
-        <a href="#about">عني</a>
-        <a href="#projects">المشاريع</a>
-        <a href="#achievements">الإنجازات</a>
-        <a href="#skills">المهارات</a>
-        <a href="#contact">تواصل</a>
+      <a class="nav__brand" href="#home" aria-label="Back to start">
+        Mohammad Telfah
+      </a>
+      <button class="nav__menu-btn" type="button" aria-label="Open menu" aria-expanded="false">Menu</button>
+      <nav class="nav__links" aria-label="Portfolio sections">
+        <a href="#profile">Profile</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main>
     <section id="home" class="hero section">
-      <div class="container hero__content reveal">
-        <p class="hero__kicker">الفصل الأخير: القادم لم يُكتب بعد</p>
-        <h1 class="hero__title gradient-text">سِعَةٌ إلى إنجاز</h1>
-        <p class="hero__subtitle">من طفلٍ يصلّح الحواسيب... إلى خريج علم حاسوب يبني حلولًا حقيقية.</p>
-        <a class="btn btn--primary" href="#contact" aria-label="الانتقال إلى قسم التواصل">تواصل معي</a>
-      </div>
-      <a href="#about" class="hero__scroll" aria-label="الانتقال للقسم التالي">↓</a>
-    </section>
-
-    <section id="about" class="section chapter">
-      <div class="container chapter__card reveal">
-        <div class="chapter__head">
-          <h2>الفصل الأول</h2>
-          <span class="chapter__badge">البداية</span>
+      <div class="container hero__grid">
+        <div class="hero__content reveal">
+          <p class="eyebrow">Computer Science Graduate</p>
+          <h1>Practical web systems, clean interfaces, and backend features that hold up.</h1>
+          <p class="hero__subtitle">
+            I build full-stack and computer vision projects with Python, Flask, React, Express, TypeScript, SQL, and OpenCV, with experience in project workflow, teaching support, and IT troubleshooting.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#projects">View Projects</a>
+            <a class="btn btn--ghost" href="#contact">Contact Me</a>
+          </div>
         </div>
-        <p>
-          منذ الطفولة، لم يكن الحاسوب مجرد جهاز بالنسبة لي، كان عالمًا كاملًا. كنت أفكك الأجهزة وأعيد تركيبها،
-          لا أبحث فقط عن اللعب... كنت أبحث عن الفهم.
-        </p>
-        <p class="chapter__accent">هذا الشغف لم يكن مرحلة عابرة، بل كان الأساس.</p>
+
+        <aside class="terminal-card reveal" aria-label="Portfolio summary">
+          <div class="terminal-card__bar"></div>
+          <div class="terminal-card__body">
+            <figure class="profile-photo">
+              <img src="assets/mohammad-telfah.png" alt="Portrait of Mohammad Telfah" />
+            </figure>
+            <p><span>&gt;</span> name: Mohammad Assem Telfah</p>
+            <p><span>&gt;</span> location: Irbid, Jordan</p>
+            <p><span>&gt;</span> focus: backend, full-stack, computer vision</p>
+            <p><span>&gt;</span> status: computer science graduate</p>
+          </div>
+        </aside>
+      </div>
+      <a href="#profile" class="hero__scroll" aria-label="Go to profile">↓</a>
+    </section>
+
+    <section id="profile" class="section">
+      <div class="container split">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Profile</p>
+          <h2>Focused on useful software, readable code, and steady delivery.</h2>
+        </div>
+        <div class="panel reveal">
+          <p>
+            I am a Computer Science graduate with hands-on experience in web development, databases, and computer vision projects. My work includes FaceTrack, a face-recognition attendance system built with Flask, Python, OpenCV, RTSP camera streaming, and automated reports.
+          </p>
+          <p>
+            I also have practical teaching experience, explaining programming basics, OOP, data structures, Python, and problem solving in a simple and direct way. I am interested in backend development, full-stack applications, and practical systems that solve real problems.
+          </p>
+        </div>
       </div>
     </section>
 
-    <section id="projects" class="section chapter">
+    <section id="experience" class="section">
       <div class="container">
-        <div class="section-title reveal">
-          <h2>الفصلان الثالث والرابع</h2>
-          <p>مشاريع خرجت من الفكرة إلى أثر حقيقي.</p>
+        <div class="section-heading section-heading--center reveal">
+          <p class="eyebrow">Experience</p>
+          <h2>Applied work across development, teaching, and IT support.</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-item__meta">3 Months</div>
+            <div class="timeline-item__content">
+              <h3>Software Development Internship</h3>
+              <p>Completed practical training focused on real project workflow, web systems, debugging, documentation, teamwork, reading existing code, fixing issues, testing features, and preparing clear progress notes.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-item__meta">Academic Support</div>
+            <div class="timeline-item__content">
+              <h3>Teaching & Programming Support</h3>
+              <p>Taught and helped students understand programming basics, OOP, data structures, Python, and problem solving through study notes, examples, and step-by-step code explanations.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-item__meta">Freelance</div>
+            <div class="timeline-item__content">
+              <h3>IT Support</h3>
+              <p>Handled hardware and software troubleshooting, operating system installation, basic network setup, software setup, and performance optimization for students and personal clients.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-heading section-heading--center reveal">
+          <p class="eyebrow">Projects</p>
+          <h2>Systems built around real workflows.</h2>
         </div>
 
         <div class="projects__grid">
-          <article class="project-card reveal" aria-label="مشروع FaceTrack">
+          <article class="project-card reveal">
             <div class="project-card__head">
               <h3>FaceTrack</h3>
-              <span class="piسll">2024</span>
+              <span class="pill">3rd Place</span>
             </div>
-            <p>منصة تعتمد على الذكاء الاصطناعي لتتبع وتحليل الوجوه ورفع كفاءة الحلول الذكية.</p>
+            <p>Face-recognition attendance system that registers student faces, compares faces during class, prevents duplicate attendance, and exports attendance reports.</p>
             <ul class="project-card__tags">
               <li>Python</li>
-              <li>JavaScript</li>
-              <li>Computer Vision</li>
+              <li>Flask</li>
+              <li>OpenCV</li>
+              <li>RTSP Streaming</li>
             </ul>
-            <a class="btn btn--ghost" href="#achievements" aria-label="عرض إنجاز مشروع FaceTrack">تفاصيل المشروع</a>
+            <p class="project-card__note">Ranked 3rd in the Project to Market competition across BAU branches.</p>
           </article>
 
-          <article class="project-card reveal" aria-label="مشروع برنامج العمل التطوعي">
+          <article class="project-card reveal">
             <div class="project-card__head">
-              <h3>Nakhweh</h3>
-              <span class="pill pill--blue">2025</span>
+              <h3>NakhwehVolunteer</h3>
+              <span class="pill pill--blue">Full Stack</span>
             </div>
-            <p>نظام لإدارة المتطوعين وتنظيم الفعاليات وتتبع الساعات والمهام بشكل واضح.</p>
+            <p>Volunteer platform with REST APIs for opportunity management, user participation, and volunteer tracking.</p>
             <ul class="project-card__tags">
-              <li>HTML/CSS/JS</li>
-              <li>Python</li>
-              <li>Workflow Design</li>
+              <li>React</li>
+              <li>Express</li>
+              <li>TypeScript</li>
+              <li>REST APIs</li>
             </ul>
-            <a class="btn btn--ghost" href="#achievements" aria-label="عرض إنجاز برنامج العمل التطوعي">تفاصيل المشروع</a>
           </article>
-        </div>
-      </div>
-    </section>
 
-    <section id="achievements" class="section chapter">
-      <div class="container chapter__card reveal">
-        <div class="section-title">
-          <h2>الإنجازات</h2>
-          <p>نتائج موثقة في مسابقات ومشاريع تطبيقية.</p>
-        </div>
-
-        <div class="achievement">
-          <img src="assets/icons/award.svg" alt="أيقونة إنجاز" width="46" height="46" />
-          <div>
-            <h3>المركز الثالث - Project to Market</h3>
-            <p>مشروع FaceTrack - عام 2024</p>
-          </div>
-        </div>
-
-        <div class="achievement">
-          <img src="assets/icons/award.svg" alt="أيقونة إنجاز" width="46" height="46" />
-          <div>
-            <h3>المركز الرابع - Project to Market</h3>
-            <p>مشروع Nakhweh - عام 2025</p>
-
-          </div>
+          <article class="project-card reveal">
+            <div class="project-card__head">
+              <h3>UNI Guide</h3>
+              <span class="pill pill--green">Arabic Portal</span>
+            </div>
+            <p>Responsive Arabic university portal that helps students access services, campus maps, academic resources, and university information in one place.</p>
+            <ul class="project-card__tags">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>Responsive Design</li>
+              <li>Student Services</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="skills" class="section">
       <div class="container">
-        <div class="section-title reveal">
-          <h2>مهاراتي التقنية</h2>
+        <div class="section-heading section-heading--center reveal">
+          <p class="eyebrow">Technical Skills</p>
+          <h2>A practical stack for web, data, and computer vision work.</h2>
         </div>
 
         <div class="skills-grid">
-          <article class="skill-card skill-card--python reveal">
-            <img src="assets/icons/python.svg" alt="Python" width="52" height="52" />
-            <h3>Python</h3>
-            <p>بناء أنظمة ذكية، معالجة بيانات، وحلول عملية.</p>
+          <article class="skill-card reveal">
+            <span class="skill-card__icon">PY</span>
+            <h3>Programming</h3>
+            <p>Python, Java, JavaScript, PHP</p>
           </article>
 
-          <article class="skill-card skill-card--java reveal">
-            <img src="assets/icons/java.svg" alt="Java" width="52" height="52" />
-            <h3>Java</h3>
-            <p>منطق قوي لتطبيقات منظمة وقابلة للتوسع.</p>
+          <article class="skill-card reveal">
+            <span class="skill-card__icon">FW</span>
+            <h3>Frameworks</h3>
+            <p>React, Express, Flask, OpenCV</p>
           </article>
 
-          <article class="skill-card skill-card--web reveal">
-            <img src="assets/icons/web.svg" alt="Web" width="52" height="52" />
-            <h3>HTML / CSS / JS</h3>
-            <p>واجهات واضحة وتجربة مستخدم دقيقة وسريعة.</p>
+          <article class="skill-card reveal">
+            <span class="skill-card__icon">DB</span>
+            <h3>Databases</h3>
+            <p>MySQL, SQLite, Microsoft SQL Server</p>
           </article>
 
-          <article class="skill-card skill-card--aws reveal">
-            <img src="assets/aws.svg" alt="AWS" width="52" height="52" />
-            <h3>AWS</h3>
-            <p>أساسيات الحوسبة السحابية ونشر التطبيقات.</p>
+          <article class="skill-card reveal">
+            <span class="skill-card__icon">API</span>
+            <h3>Concepts</h3>
+            <p>OOP, data structures, algorithms, REST APIs, computer vision</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <span class="skill-card__icon">UI</span>
+            <h3>Frontend</h3>
+            <p>HTML, CSS, responsive web design, forms, accessibility basics</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <span class="skill-card__icon">GT</span>
+            <h3>Tools</h3>
+            <p>Git, GitHub, VS Code, Microsoft Office</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="section chapter">
+    <section id="education" class="section">
+      <div class="container education-grid">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Education</p>
+          <h2>Computer Science foundation with relevant software coursework.</h2>
+        </div>
+
+        <div class="stack">
+          <article class="panel reveal">
+            <h3>B.Sc. in Computer Science</h3>
+            <p>Al-Balqa Applied University</p>
+            <p class="muted">GPA: 3.4 / 4.00</p>
+          </article>
+
+          <article class="panel reveal">
+            <h3>Secondary Education</h3>
+            <p>Hofa Al-Mazar Industrial School</p>
+            <p class="muted">Score: 88%</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="certifications reveal">
+          <h3>Certifications</h3>
+          <ul>
+            <li>Python Programming Certificate - 300 Hours</li>
+            <li>Responsive Web Design Certificate - 300 Hours</li>
+            <li>Java Programming - Duke University, With Honors</li>
+            <li>AWS Cloud Practitioner (CLF-C02) Preparation - Udemy</li>
+            <li>PHP & MySQL Development Course - Udemy</li>
+            <li>Microsoft SQL Server Fundamentals Certificate</li>
+            <li>ICDL - International Computer Driving License</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
       <div class="container contact reveal">
         <div class="contact__copy">
-          <h2>الفصل القادم لم يُكتب بعد</h2>
-          <p>أنا خريج علم حاسوب، لكنني في بداية الطريق فقط. أبحث عن بيئة أستطيع أن أُحدث فيها فرقًا حقيقيًا.</p>
+          <p class="eyebrow">Contact</p>
+          <h2>Contact for software development opportunities.</h2>
+          <p>For roles, collaborations, or project discussions, reach me directly by email or through LinkedIn and GitHub.</p>
           <div class="contact__socials">
-            <a href="https://www.linkedin.com/in/mohammad-telfah-0b6059382" target="_blank" rel="noopener noreferrer" aria-label="زيارة حساب LinkedIn (يفتح في نافذة جديدة)">LinkedIn</a>
-            <a href="https://github.com/tel-dev04" target="_blank" rel="noopener noreferrer" aria-label="زيارة حساب GitHub (يفتح في نافذة جديدة)">GitHub</a>
+            <a href="mailto:mohammadtelfahwork@gmail.com">Email</a>
+            <a href="tel:0791236062">0791236062</a>
+            <a href="https://www.linkedin.com/in/mohammad-telfah-0b6059382" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/tel-dev04" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
 
-        <form class="contact__form" aria-label="نموذج التواصل">
-          <label for="name">الاسم</label>
-          <input id="name" name="name" type="text" placeholder="اكتب اسمك" required />
+        <form class="contact__form" aria-label="Contact form">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required />
 
-          <label for="email">البريد الإلكتروني</label>
+          <label for="email">Email</label>
           <input id="email" name="email" type="email" placeholder="name@email.com" required />
 
-          <label for="message">الرسالة</label>
-          <textarea id="message" name="message" rows="4" placeholder="كيف أستطيع مساعدتك؟" required></textarea>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Write your message" required></textarea>
 
-          <button class="btn btn--primary" type="submit">إرسال</button>
-          <div id="formStatus" class="contact__status" dir="rtl" aria-live="polite"></div>
+          <button class="btn btn--primary" type="submit">Send Message</button>
+          <div id="formStatus" class="contact__status" aria-live="polite"></div>
         </form>
       </div>
     </section>
@@ -181,7 +286,7 @@
 
   <footer class="footer">
     <div class="container">
-      <p>© 2026 صُنْعُ شغفٍ وإتقان</p>
+      <p>© 2026 Mohammad Telfah. Built with a retro digital interface. <a href="tel:0791236062">0791236062</a></p>
     </div>
   </footer>
 

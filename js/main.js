@@ -58,12 +58,12 @@ if (form) {
   const submitBtn = form.querySelector('button[type="submit"]');
   const formStatus = document.querySelector('#formStatus');
 
-  // TODO: Replace placeholders with your EmailJS identifiers.
+  // Add EmailJS identifiers here if you want direct form delivery.
   const EMAILJS_CONFIG = {
     publicKey: 'YOUR_PUBLIC_KEY',
     serviceId: 'YOUR_SERVICE_ID',
     templateId: 'YOUR_TEMPLATE_ID',
-    toEmail: 'YOUR_EMAIL'
+    toEmail: 'mohammadtelfahwork@gmail.com'
   };
 
   const isPlaceholder = (value) => !value || value.startsWith('YOUR_');
@@ -85,9 +85,9 @@ if (form) {
   const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
   const openMailtoFallback = ({ name, email, message }) => {
-    const subject = 'Contact From Portfolio';
+    const subject = 'Portfolio Contact';
     const body = `Name: ${name}\nEmail: ${email}\nMessage: ${message}`;
-    const recipient = isPlaceholder(EMAILJS_CONFIG.toEmail) ? 'YOUR_EMAIL' : EMAILJS_CONFIG.toEmail;
+    const recipient = isPlaceholder(EMAILJS_CONFIG.toEmail) ? 'mohammadtelfahwork@gmail.com' : EMAILJS_CONFIG.toEmail;
     const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.location.href = mailtoUrl;
   };
@@ -100,45 +100,48 @@ if (form) {
     const message = messageInput?.value.trim() || '';
 
     if (!name) {
-      setStatus('يرجى إدخال الاسم.', 'error');
+      setStatus('Please enter your name.', 'error');
       nameInput?.focus();
       return;
     }
 
     if (!isValidEmail(email)) {
-      setStatus('يرجى إدخال بريد إلكتروني صحيح.', 'error');
+      setStatus('Please enter a valid email address.', 'error');
       emailInput?.focus();
       return;
     }
 
     if (!message) {
-      setStatus('يرجى كتابة الرسالة.', 'error');
+      setStatus('Please write a message.', 'error');
       messageInput?.focus();
       return;
     }
 
-    const originalBtnText = submitBtn?.textContent || 'إرسال';
+    const originalBtnText = submitBtn?.textContent || 'Send Message';
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = 'جاري الإرسال...';
+      submitBtn.textContent = 'Sending...';
     }
     setStatus('');
 
     try {
       if (window.emailjs && hasEmailJsConfig) {
         await window.emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, {
+          to_email: EMAILJS_CONFIG.toEmail,
+          to_name: 'Mohammad Telfah',
           from_name: name,
+          from_email: email,
           reply_to: email,
           message
         });
         form.reset();
-        setStatus('تم الإرسال ✅', 'success');
+        setStatus('Message sent successfully.', 'success');
       } else {
         openMailtoFallback({ name, email, message });
-        setStatus('تم فتح تطبيق البريد لإكمال الإرسال.', 'info');
+        setStatus('Your email app opened to finish sending the message.', 'info');
       }
     } catch (error) {
-      setStatus('تعذر الإرسال حاليًا. حاول مرة أخرى.', 'error');
+      setStatus('The message could not be sent right now. Please try again.', 'error');
       // Keep this for debugging while integrating real EmailJS identifiers.
       console.error('Contact form send failed:', error);
     } finally {
